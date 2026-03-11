@@ -13,6 +13,7 @@ class vtkPolyData;
 class vtkAxesActor;
 class vtkOrientationMarkerWidget;
 class vtkTextActor;
+class vtkCallbackCommand;
 
 /// StlViewer: loads an STL CAD model and displays it in an interactive
 /// VTK render window with rotation, pan, and zoom.
@@ -34,6 +35,9 @@ public:
     /// Open a native file dialog and load the selected STL.
     void openFileDialog();
 
+    /// Reposition and resize all UI elements to match current window size.
+    void layoutUI();
+
     /// Sidebar width in normalized viewport coordinates.
     static constexpr double SIDEBAR_WIDTH = 0.18;
 
@@ -46,6 +50,10 @@ private:
     void applyColorMap();
     void clearModel();
     void updateModelInfo();
+
+    /// Helper: update the four corner points of a rect actor in-place.
+    static void updateRectPoints(vtkActor2D* actor,
+                                 double x, double y, double w, double h);
 
     // Renderers
     vtkSmartPointer<vtkRenderer>                 m_sceneRenderer;
@@ -63,15 +71,20 @@ private:
 
     // Sidebar UI elements
     vtkSmartPointer<vtkTextActor>                m_titleText;
+    vtkSmartPointer<vtkTextActor>                m_subtitleText;
     vtkSmartPointer<vtkTextActor>                m_openButtonText;
     vtkSmartPointer<vtkActor2D>                  m_openButtonBg;
+    vtkSmartPointer<vtkActor2D>                  m_separatorLine;
     vtkSmartPointer<vtkTextActor>                m_controlsText;
 
     // Scene overlay (main viewport)
     vtkSmartPointer<vtkTextActor>                m_fileInfoText;
-    vtkSmartPointer<vtkActor2D>                  m_fileInfoBg;
+
+    // Resize callback
+    vtkSmartPointer<vtkCallbackCommand>          m_resizeCallback;
 
     // Loaded file info
     std::string m_loadedFilename;
     bool m_hasModel = false;
+    bool m_sidebarBuilt = false;
 };
