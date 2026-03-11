@@ -564,19 +564,16 @@ void StlViewer::resetCamera() {
 void StlViewer::openFileDialog() {
     std::cout << "[CFront] Opening file dialog..." << std::endl;
 
+    // Use NSOpenPanel via osascript with extension-based filtering for .stl files
     std::string cmd =
-        "osascript -e 'POSIX path of (choose file of type {\"public.standard-tesselation-format\", \"com.3d-stl\"} "
-        "with prompt \"Select an STL file\" "
-        "default location (path to desktop folder))'  2>/dev/null";
+        "osascript -e '"
+        "set chosenFile to choose file with prompt \"Select an STL file\" "
+        "of type {\"stl\"} "
+        "default location (path to desktop folder)\n"
+        "POSIX path of chosenFile"
+        "' 2>/dev/null";
 
     std::string result = execCommand(cmd);
-
-    if (result.empty()) {
-        cmd = "osascript -e 'POSIX path of (choose file "
-              "with prompt \"Select an STL file\" "
-              "default location (path to desktop folder))' 2>/dev/null";
-        result = execCommand(cmd);
-    }
 
     if (result.empty()) {
         std::cout << "[CFront] File dialog cancelled." << std::endl;
