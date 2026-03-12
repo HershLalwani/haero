@@ -1,0 +1,37 @@
+[package]
+name = "rustcfd"
+version = "0.1.0"
+edition = "2021"
+description = "Navier-Stokes CFD solver with 3D visualization for aerodynamic analysis of CAD models"
+
+[dependencies]
+# Math / linear algebra
+nalgebra = "0.33"
+# Windowing and event loop
+winit = "0.29"
+# GPU rendering
+wgpu = "0.19"
+# Immediate-mode GUI overlay
+egui = "0.27"
+egui-wgpu = "0.27"
+egui-winit = "0.27"
+egui_plot = "0.27"
+# Mesh loading (STL)
+stl_io = "0.8"
+# Logging
+log = "0.4"
+env_logger = "0.11"
+# Parallelism
+rayon = "1.10"
+# Byte casting for GPU buffers
+bytemuck = { version = "1.16", features = ["derive"] }
+# Random (for initial perturbations)
+rand = "0.8"
+# Color mapping
+colorgrad = "0.7"
+# Async runtime for wgpu
+pollster = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
